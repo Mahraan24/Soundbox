@@ -44,36 +44,22 @@ class ADSR:
             self.sustain_samples = 1
             return
 
-        if release_time > 0:
-            self.release_samples = max(self.release_samples, 2)
+        # Allocate the note length without letting any stage consume more
+        # samples than are left, so the stages always sum to self.N.
+        remaining = self.N
 
-        self.sustain_samples = (
-                self.N
-                - self.attack_samples
-                - self.decay_samples
-                - self.release_samples
-        )
+        self.attack_samples = min(self.attack_samples, remaining)
+        remaining -= self.attack_samples
 
-        needed = max(0, 2 - self.release_samples)
-        if needed > 0:
-            take = min(needed, max(0, self.sustain_samples))
-            self.release_samples += take
-            self.sustain_samples -= take
-        if self.release_samples < 2:
-            take = min(2 - self.release_samples, self.decay_samples)
-            self.decay_samples -= take
-            self.release_samples += take
-        if self.release_samples < 2:
-            take = min(2 - self.release_samples, self.attack_samples)
-            self.attack_samples -= take
-            self.release_samples += take
+        # Keep a short release tail so the envelope ends at zero when possible.
+        self.release_samples = max(self.release_samples, 2)
+        self.release_samples = min(self.release_samples, remaining)
+        remaining -= self.release_samples
 
-        self.sustain_samples = (
-                self.N
-                - self.attack_samples
-                - self.decay_samples
-                - self.release_samples
-        )
+        self.decay_samples = min(self.decay_samples, remaining)
+        remaining -= self.decay_samples
+
+        self.sustain_samples = remaining
 
     def attack_state(self) -> np.ndarray:
         return np.linspace(0.0, 1.0, self.attack_samples, endpoint=False)

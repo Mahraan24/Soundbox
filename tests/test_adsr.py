@@ -55,6 +55,27 @@ def test_short_and_zero_duration_envelopes_are_valid(duration):
     assert env[-1] == 0.0
 
 
+@pytest.mark.parametrize("duration", [0.0003, 0.0005, 0.001, 0.01])
+def test_very_short_envelopes_fit_within_note_length(duration):
+    adsr = make_adsr(duration)
+    env = adsr.envelope()
+
+    assert len(env) == max(1, int(SR * duration))
+    assert (
+        adsr.attack_samples
+        + adsr.decay_samples
+        + adsr.sustain_samples
+        + adsr.release_samples
+    ) == len(env)
+    assert min(
+        adsr.attack_samples,
+        adsr.decay_samples,
+        adsr.sustain_samples,
+        adsr.release_samples,
+    ) >= 0
+    assert env[-1] == 0.0
+
+
 def test_sustain_stage_holds_level():
     env = make_adsr(2.0, decay=0.2, sustain=0.8).envelope()
     assert np.any(env == 0.8)
