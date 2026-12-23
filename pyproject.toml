@@ -1,0 +1,23 @@
+[project]
+name = "soundbox"
+version = "0.1.0"
+description = "A small audio synthesizer built with additive synthesis, ADSR envelopes, and filtering."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "sounddevice>=0.5",
+    "streamlit>=1.69.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+]

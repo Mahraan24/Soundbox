@@ -1,0 +1,68 @@
+# Byte-compiled / cached files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage / tool caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.nox/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.hypothesis/
+
+# Local editor / IDE metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Kilo runtime/agent state (not part of the Soundbox app)
+.kilo/
+
+# Tool-generated runtime output
+.github/modernize/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Node/tool runtime artifacts (this project is Python)
+node_modules/
+package.json
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+
+# OS / temp / backups
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.part
+
+# Keep the consolidated requirements file canonical
+requirements-dev.txt
