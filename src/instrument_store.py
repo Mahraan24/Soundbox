@@ -11,9 +11,20 @@ class InstrumentPreset:
     wave_type: Wave
     harmonic: int
     filter_a: float
+    vibrato_rate: float = 5.0
+    vibrato_depth: float = 0.0
+    decay_curve: float = 1.0
 
     def to_adsr(self, duration: float, sample_rate: int = 44100) -> ADSR:
-        return ADSR(duration, self.attack, self.decay, self.sustain, self.release, sample_rate)
+        return ADSR(
+            duration,
+            self.attack,
+            self.decay,
+            self.sustain,
+            self.release,
+            sample_rate,
+            self.decay_curve,
+        )
 
 
 class InstrumentStore:
@@ -26,7 +37,8 @@ class InstrumentStore:
             release=0.10,
             wave_type=Wave.triangle,
             harmonic=8,
-            filter_a=0.80
+            filter_a=0.80,
+            decay_curve=2.0
         ),
 
         "acoustic_guitar": InstrumentPreset(
@@ -36,17 +48,20 @@ class InstrumentStore:
             release=0.10,
             wave_type=Wave.sawtooth,
             harmonic=6,
-            filter_a=0.60
+            filter_a=0.50,
+            decay_curve=2.0
         ),
 
         "violin": InstrumentPreset(
-            attack=0.15,
+            attack=0.08,
             decay=0.10,
             sustain=0.90,
-            release=0.15,
+            release=0.12,
             wave_type=Wave.sawtooth,
             harmonic=15,
-            filter_a=0.5
+            filter_a=0.5,
+            vibrato_rate=5.0,
+            vibrato_depth=0.005
         ),
 
         "flute": InstrumentPreset(
@@ -55,7 +70,7 @@ class InstrumentStore:
             sustain=0.80,
             release=0.10,
             wave_type=Wave.sine,
-            harmonic=3,
+            harmonic=1,
             filter_a=0.35
         ),
     }
